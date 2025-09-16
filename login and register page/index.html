@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Sign up  -->
+
+    <div class="signup-container">
+      <form class="signup-form">
+        <h2>Sign Up</h2>
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="Enter your username"
+          autocomplete="off" />
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" />
+        <button
+          type="submit"
+          onclick="submitt()
+        ">
+          Sign Up
+        </button>
+        <p>Already have an account? <a href="#">Login here</a></p>
+      </form>
+
+      <!-- Login part -->
+
+      <form class="signup-form">
+        <h2>Login</h2>
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="loginUsername"
+          placeholder="Enter your username"
+          autocomplete="off" />
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter your password" />
+        <button
+          type="submit"
+          onclick="login()
+        ">
+          Login
+        </button>
+      </form>
+    </div>
+
+    <script>
+      function submitt() {
+        let username = document.getElementById("username");
+        let password = document.getElementById("password");
+        let data = {
+          username: username.value,
+          password: password.value,
+        };
+        localStorage.setItem("data", JSON.stringify(data));
+        alert("Signed Up Successfully!");
+
+        // instructions
+      }
+
+      function login() {
+        let username = document.getElementById("loginUsername");
+        let password = document.getElementById("loginPassword");
+        let data = localStorage.getItem("data");
+        data = JSON.parse(data);
+        if (username.value === data.username && password.value === data.password) {
+          alert("Success");
+        } else {
+          alert("Failed");
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="todo-container">
+      <h2>To-Do List</h2>
+      <input type="text" id="taskInput" placeholder="Enter a task..." />
+      <input type="text" id="taskP" placeholder="Enter Priority" />
+      <button onclick="addTask()">Add</button>
+      <ul id="taskList"></ul>
+    </div>
+
+    <script>
+      let list = [];
+      function addTask() {
+        const taskInput = document.getElementById("taskInput");
+        const taskP = document.getElementById("taskP");
+
+        const taskText = taskInput.value;
+        const taskPriority = taskP.value;
+
+        if (taskText === "") {
+          alert("Please add some text");
+          return;
+        }
+
+        list.push({
+          title:taskText,
+          priority:taskPriority
+        });
+        console.log(list);
+
+        renderList();
+
+        taskInput.value = "";
+      }
+      function renderList() {
+        let listStr = "";
+        for (let i = 0; i < list.length; i++) {
+          listStr += `<li>${list[i].title} - ${list[i].priority}
+            <button class="delete-btn" onclick="deleteItem(${i})">Delete</button>
+            </li>`;
+        }
+
+        const taskList = document.getElementById("taskList");
+
+        taskList.innerHTML = listStr;
+      }
+
+      function deleteItem(index) {
+        list.splice(index, 1);
+        console.log(list);
+        renderList();
+      }
+    </script>
+  </body>
+</html>

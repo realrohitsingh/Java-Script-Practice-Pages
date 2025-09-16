@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Number Guessing Game</title>
+  </head>
+  <body>
+    <h1>Guess the Number (1-100)</h1>
+    <input type="number" id="guessInput" placeholder="Enter your guess" />
+    <button onclick="checkGuess()">Guess</button>
+    <p id="message"></p>
+
+    <script>
+      const secretNumber = Math.floor(Math.random() * 100) + 1;
+      let attempts = 0;
+
+      function checkGuess() {
+        const userGuess = Number(document.getElementById("guessInput").value);
+        const message = document.getElementById("message");
+        attempts++;
+
+        if (userGuess === secretNumber) {
+          message.textContent = `🎉 Correct! The number was ${secretNumber}. You guessed it in ${attempts} tries.`;
+        } else if (userGuess < secretNumber) {
+          message.textContent = "Too low! Try again.";
+        } else if (userGuess > secretNumber) {
+          message.textContent = "Too high! Try again.";
+        }
+      }
+    </script>
+  </body>
+</html>

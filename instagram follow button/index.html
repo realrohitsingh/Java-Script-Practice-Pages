@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <link rel="stylesheet" href="style.css">
+  <body>
+    <button class="insta-follow-button" onclick='followBtn()'>Follow</button>
+
+    <script>
+      // insta follow button
+      // dom - document object model
+
+      function followBtn() {
+        let btn = document.querySelector("button")
+
+        if (btn.innerHTML === "Follow") {
+          btn.innerHTML = "Following";
+        }else {
+            btn.innerHTML = "Follow"
+        }
+      }
+    </script>
+  </body>
+</html>

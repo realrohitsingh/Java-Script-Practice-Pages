@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Functions -> Advance Functions -->
+
+    <script>
+      // callback function
+
+      // Set Timeout
+      // Set Interval
+      // Asyncronous Code -> this doesnt wait for callback function -> this will run before callback function
+
+      setTimeout(function(){
+        console.log("this is timeout");
+
+      }, 2000)
+
+      console.log("Yoo"); //Asyncronous Code
+
+
+      setInterval(function(){
+        console.log("This is interval");
+
+      }, 3000)
+
+      console.log("Exit"); //Asyncronous Code
+
+      // what if setTimeout,setInterval timings are set to 0 then what will happen?
+      // then javascript will run normal log, then js will run setTimeout and setInterval because its async.
+
+    </script>
+  </body>
+</html>
